@@ -610,6 +610,14 @@ class FluffConfig:
 
         return section_dict.get(val, default)
 
+    _RUST_ENABLED_VALUES = ("auto", "Auto", "AUTO", True, "True", "true", 1)
+
+    def rust_parser_enabled(self) -> bool:
+        """Check whether the Rust parser is enabled (``core.use_rust_parser``)."""
+        return (
+            self.get_section(["core", "use_rust_parser"]) in self._RUST_ENABLED_VALUES
+        )
+
     def rust_rules_enabled(self) -> bool:
         """Check whether Rust-native rule detection is enabled.
 
@@ -621,15 +629,7 @@ class FluffConfig:
                 ``"Auto"``, ``"AUTO"``, ``True``, ``"True"``, ``"true"`` or
                 ``1``, otherwise False.
         """
-        return self.get_section(["core", "use_rust_rules"]) in (
-            "auto",
-            "Auto",
-            "AUTO",
-            True,
-            "True",
-            "true",
-            1,
-        )
+        return self.get_section(["core", "use_rust_rules"]) in self._RUST_ENABLED_VALUES
 
     def get_section(self, section: str | Iterable[str]) -> Any:
         """Return a whole section of config as a dict.
